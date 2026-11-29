@@ -8,6 +8,7 @@ const MAX_READ_BYTES: usize = 1024 * 1024;
 pub(crate) const MAX_IMAGE_BYTES: usize = 5 * 1024 * 1024;
 pub(crate) const MAX_PDF_BYTES: usize = 64 * 1024 * 1024;
 pub(crate) const MAX_WORD_BYTES: usize = 64 * 1024 * 1024;
+pub(crate) const MAX_SPREADSHEET_BYTES: usize = 64 * 1024 * 1024;
 const MAX_SEARCH_RESULTS: usize = 200;
 /// @-mention file index: bounds the walk on monster trees (the gitignore
 /// filter drops build output, the cap is the last line of defense).
@@ -429,6 +430,10 @@ pub(crate) fn is_word(path: &Path) -> bool {
         .is_some_and(|e| e.eq_ignore_ascii_case("docx"))
 }
 
+pub(crate) fn is_spreadsheet(path: &Path) -> bool {
+    matches!(path.extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase().as_str(), "xlsx" | "xls" | "xlsm" | "csv")
+}
+
 pub(crate) fn image_mime(path: &Path) -> &'static str {
     match path
         .extension()
@@ -487,6 +492,26 @@ fn read_file_blocking(
         );
         return Ok(FileContent {
             kind: "word".to_string(),
+            text: None,
+            data_url: Some(data_url),
+            truncated: false,
+            encoding: None,
+            bom: false,
+            decode_error: false,
+            line_ending: None,
+        });
+    }
+    if is_spreadsheet(&file) {
+        if meta.len() > MAX_SPREADSHEET_BYTES as u64 {
+            return Err("Excel 文件超过 64MB 预览限制".to_string());
+        }
+        let bytes = std::fs::read(&file).map_err(|e| format!("read {}: {e}", file.display()))?;
+        let data_url = format!(
+            "data:application/octet-stream;base64,{}",
+            base64::engine::general_purpose::STANDARD.encode(bytes)
+        );
+        return Ok(FileContent {
+            kind: "spreadsheet".to_string(),
             text: None,
             data_url: Some(data_url),
             truncated: false,

@@ -64,6 +64,7 @@
     "streamdown": "^2.6.0",
     "tailwind-merge": "^3.6.0",
     "unified": "^11.0.5",
+    "xlsx": "0.18.5",
     "zustand": "^5"
   },
   "devDependencies": {

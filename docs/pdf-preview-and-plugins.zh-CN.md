@@ -36,6 +36,18 @@ PDF 文件现在沿用 CCGUI 原有的文件页签打开流程。宿主读取 `.
 - `src/features/files/EditorPane.tsx`：将 `word` 路由到 Word 查看器；
 - `package.json` / `pnpm-lock.yaml`：加入 `mammoth`。
 
+## Excel 预览
+
+`.xlsx`、`.xls`、`.xlsm` 和 `.csv` 文件也复用文件页签流程。前端使用 SheetJS 解析工作簿，支持工作表切换和表格滚动预览。为避免极大表格阻塞界面，单个工作表最多显示 5000 行、100 列，并在界面中提示截断。
+
+相关位置：
+
+- `src-tauri/src/files.rs`：识别表格扩展名并返回完整数据；
+- `src/lib/ipc.ts`：`FileContent.kind` 增加 `spreadsheet`；
+- `src/features/files/SpreadsheetFileView.tsx`：工作簿解析、工作表切换和表格显示；
+- `src/features/files/EditorPane.tsx`：将 `spreadsheet` 路由到表格查看器；
+- `package.json` / `pnpm-lock.yaml`：加入 `xlsx`。
+
 ## 三色按钮右侧布局插件
 
 `plugins/window-controls-right` 是一个 Tier-0 声明式插件：
