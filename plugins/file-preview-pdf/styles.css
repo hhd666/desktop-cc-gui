@@ -1,0 +1,169 @@
+.ccgui-pdf-preview {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--background-primary-default, #fff);
+  color: var(--text-primary, #1f2329);
+}
+
+.ccgui-pdf-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--separator-border, #e5e7eb);
+}
+
+.ccgui-pdf-heading,
+.ccgui-pdf-actions {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 10px;
+}
+
+.ccgui-pdf-title {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ccgui-pdf-name {
+  max-width: min(42vw, 480px);
+  overflow: hidden;
+  color: var(--text-secondary, #6b7280);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ccgui-pdf-page-count,
+.ccgui-pdf-zoom {
+  color: var(--text-secondary, #6b7280);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.ccgui-pdf-button {
+  border: 1px solid var(--border-button-default, #d1d5db);
+  border-radius: 7px;
+  padding: 6px 11px;
+  background: var(--background-secondary-default, #f8fafc);
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ccgui-pdf-button:hover {
+  background: var(--background-tertiary-default, #eef2f7);
+}
+
+.ccgui-pdf-button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.ccgui-pdf-button-primary {
+  border-color: var(--button-primary, #2563eb);
+  background: var(--button-primary, #2563eb);
+  color: var(--text-white, #fff);
+}
+
+.ccgui-pdf-error {
+  margin: 12px 14px 0;
+  border: 1px solid var(--border-danger, #fca5a5);
+  border-radius: 7px;
+  padding: 9px 11px;
+  color: var(--text-danger, #b91c1c);
+  background: var(--background-danger, #fef2f2);
+  overflow-wrap: anywhere;
+}
+
+.ccgui-pdf-frame {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  border: 0;
+  background: #525659;
+}
+
+.ccgui-pdf-canvas-scroll {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px;
+  background: #525659;
+}
+
+.ccgui-pdf-canvas {
+  display: block;
+  max-width: none;
+  background: #fff;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 28%);
+}
+
+.ccgui-pdf-loading {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  border-radius: 999px;
+  padding: 5px 9px;
+  color: #fff;
+  background: rgb(0 0 0 / 55%);
+  font-size: 12px;
+}
+
+.ccgui-pdf-empty {
+  display: flex;
+  flex: 1;
+  min-height: 220px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  padding: 32px;
+  text-align: center;
+}
+
+.ccgui-pdf-empty-icon {
+  display: grid;
+  width: 56px;
+  height: 64px;
+  place-items: center;
+  border: 1px solid var(--border-button-default, #d1d5db);
+  border-radius: 7px;
+  color: #b91c1c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ccgui-pdf-empty-title {
+  font-weight: 600;
+}
+
+.ccgui-pdf-empty-text {
+  max-width: 420px;
+  color: var(--text-secondary, #6b7280);
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .ccgui-pdf-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ccgui-pdf-actions {
+    width: 100%;
+  }
+
+  .ccgui-pdf-name {
+    max-width: 55vw;
+  }
+}

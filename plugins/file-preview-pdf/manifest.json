@@ -1,0 +1,15 @@
+{
+  "id": "file-preview-pdf",
+  "name": "PDF 文件预览",
+  "version": "0.1.0",
+  "minAppVersion": "0.3.12",
+  "author": "CCGUI",
+  "description": "在独立中心页签中预览用户选择的 PDF 文件。",
+  "tier": "js",
+  "license": "MIT",
+  "permissions": [
+    "ui:center-tab",
+    "ui:sidebar-entry",
+    "assets:directory"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "window-controls-right",
+  "name": "三色按钮右侧布局",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "author": "hhd666",
+  "description": "将仿 Mac 三色窗口按钮移动到侧栏标题条右上角，并在侧栏收起后放到展开按钮右侧。",
+  "tier": "declarative",
+  "license": "MIT",
+  "permissions": []
+}

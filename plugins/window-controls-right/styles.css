@@ -1,0 +1,108 @@
+/*
+ * CCGUI 三色按钮右侧布局（Tier-0）
+ *
+ * 宿主已有 WindowControls DOM；本插件只调整布局，不创建按钮、不调用
+ * Tauri，也不修改主程序源码。:has() 用来识别包含三个窗口控制按钮的
+ * 标题栏，WebView2/现代 Chromium 均支持该选择器。
+ */
+
+/* 三个按钮原本是：关闭 / 最小化 / 最大化（或还原）。在右侧标题栏
+ * 上按 Windows 常见顺序排列为：最小化 / 最大化（还原）/ 关闭。 */
+div.flex.items-center.gap-2:has(> button[aria-label="关闭"]) > button:nth-child(1) {
+  order: 3;
+}
+
+div.flex.items-center.gap-2:has(> button[aria-label="关闭"]) > button:nth-child(2) {
+  order: 1;
+}
+
+div.flex.items-center.gap-2:has(> button[aria-label="关闭"]) > button:nth-child(3) {
+  order: 2;
+}
+
+/* 侧栏展开：把包含三色按钮的标题栏子项推到最右侧；搜索和收起按钮
+ * 保持在它左边。限定为非 tab strip，避免影响收起后的布局。 */
+[data-tauri-drag-region="deep"]:not([data-tab-strip]):has(
+    > div:first-child > div.flex.items-center.gap-2 > button[aria-label="关闭"]
+  )
+  > div:first-child {
+  order: 2;
+  margin-left: auto;
+}
+
+[data-tauri-drag-region="deep"]:not([data-tab-strip]):has(
+    > div:first-child > div.flex.items-center.gap-2 > button[aria-label="关闭"]
+  )
+  > div:nth-child(2) {
+  order: 1;
+  margin-left: 0;
+}
+
+/* 右侧栏没有独立的三色按钮注册点；宿主只在左侧标题条渲染这一组
+ * 控件。将小型控件本身提升到应用标题栏右上角，视觉上落在右侧栏的
+ * 顶部区域，同时保留宿主按钮事件。这里不是全屏遮罩，z-index 也在
+ * 插件规范允许范围内。 */
+[data-tauri-drag-region="deep"]:not([data-tab-strip]):has(
+    > div:first-child > div.flex.items-center.gap-2 > button[aria-label="关闭"]
+  )
+  > div:first-child > div.flex.items-center.gap-2,
+[data-tab-strip]:has(
+    > div:first-child > div.flex.items-center.gap-2 > button[aria-label="关闭"]
+  )
+  > div:first-child > div.flex.items-center.gap-2 {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 30;
+}
+
+/* 侧栏收起：宿主顺序原本是「三色按钮 | 展开侧栏 | 标签」。将两个
+ * 兄弟项改成「展开侧栏 | 三色按钮 | 标签」，并清掉左侧 80px 预留。 */
+[data-tab-strip]:has(
+    > div:first-child > div.flex.items-center.gap-2 > button[aria-label="关闭"]
+  ) {
+  /* 宿主在收起态为三色按钮预留 pl-[80px]。不与宿主 utility 层争抢
+   * padding，而是把整个条带向左抵消并补回宽度，保持可用区域不变。 */
+  margin-left: -80px;
+  width: calc(100% + 80px);
+}
+
+[data-tab-strip]:has(
+    > div:first-child > div.flex.items-center.gap-2 > button[aria-label="关闭"]
+  )
+  > div:first-child {
+  order: 2;
+}
+
+[data-tab-strip]:has(
+    > div:first-child > div.flex.items-center.gap-2 > button[aria-label="关闭"]
+  )
+  > div:nth-child(2) {
+  order: 1;
+}
+
+[data-tab-strip]:has(
+    > div:first-child > div.flex.items-center.gap-2 > button[aria-label="关闭"]
+  )
+  > div:nth-child(3) {
+  order: 3;
+}
+
+[data-tab-strip]:has(
+    > div:first-child > div.flex.items-center.gap-2 > button[aria-label="关闭"]
+  )
+  > div:nth-child(4) {
+  order: 4;
+}
+
+/* 右侧栏收起时，ChatPanelHeader 仍保留“展开侧边栏”按钮。三色按钮
+ * 已固定在最右上角，给这个 actions 槽预留约 88px，避免展开按钮和
+ * 三色按钮重叠。中英文/韩文标签都覆盖。 */
+[data-tab-strip]:has(
+    button[aria-label="展开侧边栏"],
+    button[aria-label="Expand sidebar"],
+    button[aria-label="사이드바 펼치기"]
+  )
+  > div:last-child {
+  padding-right: 5.5rem;
+}

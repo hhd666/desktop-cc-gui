@@ -1,0 +1,6 @@
+This plugin bundles pdfjs-dist 4.10.38.
+
+pdfjs-dist is distributed under the Apache License, Version 2.0. The full
+license text is available at https://www.apache.org/licenses/LICENSE-2.0.
+
+Copyright Mozilla Foundation and contributors.

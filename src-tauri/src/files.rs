@@ -6,6 +6,7 @@ use std::sync::Arc;
 
 const MAX_READ_BYTES: usize = 1024 * 1024;
 pub(crate) const MAX_IMAGE_BYTES: usize = 5 * 1024 * 1024;
+pub(crate) const MAX_PDF_BYTES: usize = 64 * 1024 * 1024;
 const MAX_SEARCH_RESULTS: usize = 200;
 /// @-mention file index: bounds the walk on monster trees (the gitignore
 /// filter drops build output, the cap is the last line of defense).
@@ -415,6 +416,12 @@ pub(crate) fn is_image(path: &Path) -> bool {
     )
 }
 
+pub(crate) fn is_pdf(path: &Path) -> bool {
+    path.extension()
+        .and_then(|e| e.to_str())
+        .is_some_and(|e| e.eq_ignore_ascii_case("pdf"))
+}
+
 pub(crate) fn image_mime(path: &Path) -> &'static str {
     match path
         .extension()
@@ -442,6 +449,26 @@ fn read_file_blocking(
 ) -> Result<FileContent, String> {
     let file = ensure_allowed(path, db)?;
     let meta = std::fs::metadata(&file).map_err(|e| format!("stat {}: {e}", file.display()))?;
+    if is_pdf(&file) {
+        if meta.len() > MAX_PDF_BYTES as u64 {
+            return Err("PDF exceeds 64MB preview limit".to_string());
+        }
+        let bytes = std::fs::read(&file).map_err(|e| format!("read {}: {e}", file.display()))?;
+        let data_url = format!(
+            "data:application/pdf;base64,{}",
+            base64::engine::general_purpose::STANDARD.encode(bytes)
+        );
+        return Ok(FileContent {
+            kind: "pdf".to_string(),
+            text: None,
+            data_url: Some(data_url),
+            truncated: false,
+            encoding: None,
+            bom: false,
+            decode_error: false,
+            line_ending: None,
+        });
+    }
     if is_image(&file) {
         if meta.len() > MAX_IMAGE_BYTES as u64 {
             return Err("image exceeds 5MB preview limit".to_string());
