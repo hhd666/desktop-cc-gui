@@ -48,6 +48,18 @@ PDF 文件现在沿用 CCGUI 原有的文件页签打开流程。宿主读取 `.
 - `src/features/files/EditorPane.tsx`：将 `spreadsheet` 路由到表格查看器；
 - `package.json` / `pnpm-lock.yaml`：加入 `xlsx`。
 
+## PPT 预览
+
+`.pptx` 文件通过同一文件页签流程打开，前端解压 OOXML 并显示幻灯片中的文本框和图片，支持上一页/下一页。当前是只读基础预览，动画、视频、复杂 SmartArt、嵌入对象和旧 `.ppt` 格式暂不保证完整还原。
+
+相关位置：
+
+- `src-tauri/src/files.rs`：识别 `.pptx` 并返回完整数据；
+- `src/lib/ipc.ts`：`FileContent.kind` 增加 `presentation`；
+- `src/features/files/PresentationFileView.tsx`：PPTX 解压、关系解析和幻灯片显示；
+- `src/features/files/EditorPane.tsx`：将 `presentation` 路由到演示文稿查看器；
+- `package.json` / `pnpm-lock.yaml`：加入 `jszip`。
+
 ## 三色按钮右侧布局插件
 
 `plugins/window-controls-right` 是一个 Tier-0 声明式插件：

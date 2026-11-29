@@ -710,7 +710,7 @@ export interface DirEntry {
 }
 
 export interface FileContent {
-  kind: "text" | "image" | "pdf" | "word" | "spreadsheet" | "binary";
+  kind: "text" | "image" | "pdf" | "word" | "spreadsheet" | "presentation" | "binary";
   text: string | null;
   dataUrl: string | null;
   truncated: boolean;

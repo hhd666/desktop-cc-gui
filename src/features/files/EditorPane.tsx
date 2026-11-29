@@ -37,6 +37,7 @@ import { MarkdownPreview } from "./MarkdownPreview";
 import { PdfFileView } from "./PdfFileView";
 import { WordFileView } from "./WordFileView";
 import { SpreadsheetFileView } from "./SpreadsheetFileView";
+import { PresentationFileView } from "./PresentationFileView";
 import {
   canPreviewFile,
   isHtmlFile,
@@ -519,6 +520,10 @@ function FileEditor({ path, content, viewMode, onViewModeChange, wordWrap, onTog
 
   if (content.kind === "spreadsheet") {
     return <SpreadsheetFileView name={name} dataUrl={content.dataUrl} />;
+  }
+
+  if (content.kind === "presentation") {
+    return <PresentationFileView name={name} dataUrl={content.dataUrl} />;
   }
 
   if (content.kind === "binary") {
