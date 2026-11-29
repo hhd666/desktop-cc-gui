@@ -26,7 +26,7 @@ PDF 文件现在沿用 CCGUI 原有的文件页签打开流程。宿主读取 `.
 
 ## Word 预览
 
-`.docx` 文件复用同一文件页签流程：宿主读取完整数据，前端使用 Mammoth 转换为 HTML，再经过 DOMPurify 清理后显示。当前为只读预览，支持常见标题、段落、列表、表格和图片；复杂版式、宏、嵌入对象和旧 `.doc` 格式不保证完全还原。
+`.docx` 文件复用同一文件页签流程：宿主读取完整数据，前端使用 `docx-preview` 按 Word 页面结构渲染。当前为只读预览，支持页面尺寸、页边距、页眉页脚、标题、段落、列表、表格和图片；复杂版式、宏、嵌入对象和旧 `.doc` 格式不保证完全还原。
 
 相关位置：
 
@@ -34,7 +34,7 @@ PDF 文件现在沿用 CCGUI 原有的文件页签打开流程。宿主读取 `.
 - `src/lib/ipc.ts`：`FileContent.kind` 增加 `word`；
 - `src/features/files/WordFileView.tsx`：DOCX 转 HTML、清理和展示；
 - `src/features/files/EditorPane.tsx`：将 `word` 路由到 Word 查看器；
-- `package.json` / `pnpm-lock.yaml`：加入 `mammoth`。
+- `package.json` / `pnpm-lock.yaml`：加入 `docx-preview`。
 
 ## Excel 预览
 
