@@ -1,0 +1,11 @@
+.docx-preview-host {
+  width: 100%;
+}
+
+.docx-preview-host .ccgui-docx-wrapper {
+  min-width: max-content;
+}
+
+.docx-preview-host .ccgui-docx-wrapper > section.ccgui-docx {
+  flex: none;
+}

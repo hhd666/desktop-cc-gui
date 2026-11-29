@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { renderAsync } from "docx-preview";
 import { EmptyState } from "@/components/base/empty-state";
+import "./docx-preview.css";
 
 function decodeDataUrl(dataUrl: string): ArrayBuffer {
   const comma = dataUrl.indexOf(",");
@@ -26,6 +27,8 @@ export function WordFileView({ name, dataUrl }: { name: string; dataUrl: string 
     void renderAsync(decodeDataUrl(dataUrl), bodyRef.current, styleRef.current, {
       inWrapper: true, breakPages: true, renderHeaders: true, renderFooters: true,
       renderFootnotes: true, renderEndnotes: true, useBase64URL: true,
+      ignoreWidth: false, ignoreHeight: false, ignoreLastRenderedPageBreak: false,
+      className: "ccgui-docx",
       renderChanges: false, renderComments: false,
     }).then(() => { if (alive) setReady(true); }).catch((cause: unknown) => {
       if (alive) setError(cause instanceof Error ? cause.message : String(cause));
@@ -38,6 +41,6 @@ export function WordFileView({ name, dataUrl }: { name: string; dataUrl: string 
   return <div className="flex min-h-0 flex-1 flex-col bg-background-secondary-default">
     <div className="flex h-10 shrink-0 items-center border-b border-border-button-default bg-background-primary-default px-3"><span className="truncate text-body-medium text-text-primary" title={name}>{name}</span></div>
     {!ready && <div className="absolute inset-0 flex items-center justify-center text-body-medium text-text-tertiary">正在加载 Word 文档…</div>}
-    <div className="min-h-0 flex-1 overflow-auto p-6"><div ref={styleRef} aria-hidden="true" /><div ref={bodyRef} className="docx-preview-host mx-auto max-w-5xl" /></div>
+    <div className="min-h-0 flex-1 overflow-auto p-6"><div ref={styleRef} aria-hidden="true" /><div ref={bodyRef} className="docx-preview-host mx-auto" /></div>
   </div>;
 }
