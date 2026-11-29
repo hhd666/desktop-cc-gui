@@ -35,6 +35,7 @@ import { FileEditorHeader } from "./FileEditorHeader";
 import { HtmlPreview } from "./HtmlPreview";
 import { MarkdownPreview } from "./MarkdownPreview";
 import { PdfFileView } from "./PdfFileView";
+import { WordFileView } from "./WordFileView";
 import {
   canPreviewFile,
   isHtmlFile,
@@ -509,6 +510,10 @@ function FileEditor({ path, content, viewMode, onViewModeChange, wordWrap, onTog
 
   if (content.kind === "pdf") {
     return <PdfFileView name={name} dataUrl={content.dataUrl} />;
+  }
+
+  if (content.kind === "word") {
+    return <WordFileView name={name} dataUrl={content.dataUrl} />;
   }
 
   if (content.kind === "binary") {

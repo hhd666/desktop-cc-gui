@@ -24,6 +24,18 @@ PDF 文件现在沿用 CCGUI 原有的文件页签打开流程。宿主读取 `.
 
 这部分突破了插件规范，因为插件扩展点无法接管宿主 `BinaryFileView` 或读取当前文件页签的完整文件内容。`plugins/file-preview-pdf` 仍保留为独立的 PDF 选择预览插件，但直接打开文件时以宿主内置预览为准。
 
+## Word 预览
+
+`.docx` 文件复用同一文件页签流程：宿主读取完整数据，前端使用 Mammoth 转换为 HTML，再经过 DOMPurify 清理后显示。当前为只读预览，支持常见标题、段落、列表、表格和图片；复杂版式、宏、嵌入对象和旧 `.doc` 格式不保证完全还原。
+
+相关位置：
+
+- `src-tauri/src/files.rs`：识别 `.docx` 并返回完整数据；
+- `src/lib/ipc.ts`：`FileContent.kind` 增加 `word`；
+- `src/features/files/WordFileView.tsx`：DOCX 转 HTML、清理和展示；
+- `src/features/files/EditorPane.tsx`：将 `word` 路由到 Word 查看器；
+- `package.json` / `pnpm-lock.yaml`：加入 `mammoth`。
+
 ## 三色按钮右侧布局插件
 
 `plugins/window-controls-right` 是一个 Tier-0 声明式插件：
