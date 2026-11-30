@@ -1,0 +1,42 @@
+# 上游版本同步
+
+本仓库用 `origin` 保存个人 fork，用 `upstream` 指向原始开源项目。个人功能提交会保留在当前分支，上游更新通过合并进入个人分支。
+
+首次使用：
+
+```powershell
+.\scripts\sync-upstream.ps1 -UpstreamUrl "https://github.com/<原作者>/<原仓库>.git"
+```
+
+后续运行：
+
+```powershell
+.\scripts\sync-upstream.ps1
+```
+
+脚本会依次执行：
+
+1. 确认当前分支和工作区状态；
+2. 配置或更新 `upstream` 远程仓库；
+3. 创建 `sync-backup-YYYYMMDD-HHMMSS` 备份分支；
+4. 拉取上游并合并 `upstream/main`；
+5. 执行 `pnpm install --frozen-lockfile`、`pnpm build` 和 `pnpm test:node`；
+6. 检查通过后推送到 `origin/main`。
+
+发生冲突或检查失败时，脚本会停止，不会覆盖个人修改。解决冲突后可继续提交；如果需要回滚到同步前状态，使用脚本输出的备份分支。
+
+常用参数：
+
+```powershell
+# 上游不是 main
+.\scripts\sync-upstream.ps1 -UpstreamBranch develop
+
+# 只同步和检查，不推送
+.\scripts\sync-upstream.ps1 -NoPush
+
+# 额外运行完整 Vitest
+.\scripts\sync-upstream.ps1 -RunVitest
+
+# 只合并，不执行构建和测试（不建议日常使用）
+.\scripts\sync-upstream.ps1 -SkipChecks
+```
