@@ -93,7 +93,17 @@ try {
     }
     if ($BuildInstaller) {
       Write-Host "构建本机安装程序..." -ForegroundColor Cyan
-      Invoke-CommandChecked "pnpm" @("exec", "tauri", "build")
+      & pnpm exec tauri build
+      $bundleExit = $LASTEXITCODE
+      $msi = Get-ChildItem "src-tauri/target/release/bundle/msi/*.msi" -ErrorAction SilentlyContinue
+      $nsis = Get-ChildItem "src-tauri/target/release/bundle/nsis/*-setup.exe" -ErrorAction SilentlyContinue
+      if ($bundleExit -ne 0 -and ($msi.Count -gt 0 -or $nsis.Count -gt 0) -and -not $env:TAURI_SIGNING_PRIVATE_KEY) {
+        Write-Warning "安装包已经生成，但未配置 TAURI_SIGNING_PRIVATE_KEY；跳过更新器签名，保留未签名本地安装包。"
+      } elseif ($bundleExit -ne 0) {
+        throw "pnpm exec tauri build 失败，退出码 $bundleExit"
+      }
+      if ($msi.Count -eq 0 -and $nsis.Count -eq 0) { throw "Tauri 构建未生成 MSI 或 NSIS 安装包" }
+      Write-Host "安装包已生成：MSI=$($msi.Count)，NSIS=$($nsis.Count)" -ForegroundColor Green
     }
   }
 
