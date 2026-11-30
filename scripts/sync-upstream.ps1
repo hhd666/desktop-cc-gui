@@ -3,6 +3,7 @@ param(
   [string]$UpstreamUrl,
   [string]$UpstreamBranch = "main",
   [string]$LocalBranch = "main",
+  [string]$VariantSuffix = "hd5",
   [switch]$NoPush,
   [switch]$SkipChecks,
   [switch]$RunVitest,
@@ -26,6 +27,31 @@ function Get-RemoteUrl([string]$Name) {
   $value = (& git remote get-url $Name 2>$null)
   if ($LASTEXITCODE -ne 0) { return $null }
   return ($value | Select-Object -First 1).Trim()
+}
+
+function Set-VariantVersion([string]$Suffix) {
+  $packagePath = "package.json"
+  $package = Get-Content -Raw $packagePath | ConvertFrom-Json
+  $base = [regex]::Match([string]$package.version, '^\d+\.\d+\.\d+').Value
+  if (-not $base) { throw "package.json version 不是三段式 semver：$($package.version)" }
+  $version = "$base-$Suffix"
+  $package.version = $version
+  $package | ConvertTo-Json -Depth 100 | Set-Content -Encoding utf8 $packagePath
+  $tauriPath = "src-tauri/tauri.conf.json"
+  $tauri = Get-Content -Raw $tauriPath | ConvertFrom-Json
+  $tauri.version = $version
+  $tauri | ConvertTo-Json -Depth 100 | Set-Content -Encoding utf8 $tauriPath
+  $cargoPath = "src-tauri/Cargo.toml"
+  $cargo = Get-Content -Raw $cargoPath
+  $cargo = [regex]::Replace($cargo, '(?m)^(version\s*=\s*")[^"]+(")', "`$1$version`$2", 1)
+  Set-Content -Encoding utf8 $cargoPath $cargo
+  $lockPath = "src-tauri/Cargo.lock"
+  if (Test-Path $lockPath) {
+    $lock = Get-Content -Raw $lockPath
+    $lock = [regex]::Replace($lock, '(?ms)(name = "ccgui-next"\s+version = ")[^"]+(")', "`$1$version`$2", 1)
+    Set-Content -Encoding utf8 $lockPath $lock
+  }
+  Write-Host "自用版本号：$version（使用合法 semver 预发布形式）" -ForegroundColor Cyan
 }
 
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw "找不到 git" }
@@ -79,6 +105,8 @@ try {
     git status --short
     exit 2
   }
+
+  Set-VariantVersion $VariantSuffix
 
   if (-not $SkipChecks) {
     Write-Host "安装锁定依赖..." -ForegroundColor Cyan
