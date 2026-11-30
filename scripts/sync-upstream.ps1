@@ -135,6 +135,13 @@ try {
     }
   }
 
+  $pending = git status --porcelain
+  if ($pending) {
+    Write-Host "提交同步和自用版本变更..." -ForegroundColor Cyan
+    Invoke-Git @("add", "-u")
+    Invoke-Git @("commit", "-m", "chore: sync upstream and mark private variant")
+  }
+
   if (-not $NoPush) {
     Write-Host "推送到 origin/$LocalBranch..." -ForegroundColor Cyan
     Invoke-Git @("push", "origin", $LocalBranch)
