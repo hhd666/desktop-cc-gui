@@ -3,7 +3,7 @@ param(
   [string]$UpstreamUrl,
   [string]$UpstreamBranch = "main",
   [string]$LocalBranch = "main",
-  [string]$VariantSuffix = "hd5",
+  [string]$VariantSuffix = "567",
   [switch]$NoPush,
   [switch]$SkipChecks,
   [switch]$RunVitest,

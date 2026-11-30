@@ -21,7 +21,7 @@
 3. 创建 `sync-backup-YYYYMMDD-HHMMSS` 备份分支；
 4. 拉取上游并合并 `upstream/main`；
 5. 执行 `pnpm install --frozen-lockfile`、`pnpm build` 和 `pnpm test:node`；
-6. 按上游版本生成自用版本号（默认 `上游版本-hd5`）；
+6. 按上游版本生成自用版本号（默认 `上游版本-567`）；
 7. 检查通过后推送到 `origin/main`。
 
 发生冲突或检查失败时，脚本会停止，不会覆盖个人修改。解决冲突后可继续提交；如果需要回滚到同步前状态，使用脚本输出的备份分支。
@@ -50,4 +50,4 @@
 
 安装包规则以项目 `README.md` 为准：macOS 可使用 `pnpm build:mac` 或 `pnpm build:mac:skip-notarize`；Windows/Linux 安装包主要由 `.github/workflows/` 中的 CI 生成。`-BuildInstaller` 使用当前系统的 `pnpm exec tauri build`，适合本机验证，不替代带签名和发布凭据的 CI 发版流程。
 
-版本说明：内部版本使用 `1.2.7-hd5` 这种合法 semver 预发布形式。`1.2.7_hd5` 的下划线形式不符合 Cargo/Tauri semver 校验；如果界面需要下划线文案，应单独增加显示标签，不要写入构建版本字段。
+版本说明：内部版本使用 `1.2.7-567` 这种合法 semver 预发布形式。`1.2.7_hd5` 和 `1.2.7.567` 都不符合 Cargo/Tauri 的三段式版本校验；如果界面需要 `1.2.7.567` 文案，应单独增加显示标签，不要写入构建版本字段。
