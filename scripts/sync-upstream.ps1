@@ -12,14 +12,14 @@ param(
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
 
-function Invoke-Git([string[]]$Args) {
-  & git @Args
-  if ($LASTEXITCODE -ne 0) { throw "git $($Args -join ' ') 失败，退出码 $LASTEXITCODE" }
+function Invoke-Git([string[]]$GitArgs) {
+  & git @GitArgs
+  if ($LASTEXITCODE -ne 0) { throw "git $($GitArgs -join ' ') 失败，退出码 $LASTEXITCODE" }
 }
 
-function Invoke-CommandChecked([string]$File, [string[]]$Args) {
-  & $File @Args
-  if ($LASTEXITCODE -ne 0) { throw "$File $($Args -join ' ') 失败，退出码 $LASTEXITCODE" }
+function Invoke-CommandChecked([string]$File, [string[]]$CommandArgs) {
+  & $File @CommandArgs
+  if ($LASTEXITCODE -ne 0) { throw "$File $($CommandArgs -join ' ') 失败，退出码 $LASTEXITCODE" }
 }
 
 function Get-RemoteUrl([string]$Name) {
