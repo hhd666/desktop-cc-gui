@@ -37,6 +37,11 @@
 # 额外运行完整 Vitest
 .\scripts\sync-upstream.ps1 -RunVitest
 
+# 检查通过后构建本机安装程序
+.\scripts\sync-upstream.ps1 -BuildInstaller
+
 # 只合并，不执行构建和测试（不建议日常使用）
 .\scripts\sync-upstream.ps1 -SkipChecks
 ```
+
+安装包规则以项目 `README.md` 为准：macOS 可使用 `pnpm build:mac` 或 `pnpm build:mac:skip-notarize`；Windows/Linux 安装包主要由 `.github/workflows/` 中的 CI 生成。`-BuildInstaller` 使用当前系统的 `pnpm exec tauri build`，适合本机验证，不替代带签名和发布凭据的 CI 发版流程。

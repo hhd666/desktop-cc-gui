@@ -5,7 +5,8 @@ param(
   [string]$LocalBranch = "main",
   [switch]$NoPush,
   [switch]$SkipChecks,
-  [switch]$RunVitest
+  [switch]$RunVitest,
+  [switch]$BuildInstaller
 )
 
 $ErrorActionPreference = "Stop"
@@ -89,6 +90,10 @@ try {
     if ($RunVitest) {
       Write-Host "运行 Vitest..." -ForegroundColor Cyan
       Invoke-CommandChecked "pnpm" @("exec", "vitest", "run")
+    }
+    if ($BuildInstaller) {
+      Write-Host "构建本机安装程序..." -ForegroundColor Cyan
+      Invoke-CommandChecked "pnpm" @("exec", "tauri", "build")
     }
   }
 
