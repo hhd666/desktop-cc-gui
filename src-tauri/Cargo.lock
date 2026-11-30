@@ -679,8 +679,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "ccgui-next"
-version = "1.2.7"
+$11.2.7-hd5"
 dependencies = [
  "axum",
  "base64 0.22.1",
@@ -8278,3 +8277,4 @@ dependencies = [
  "syn 3.0.5",
  "winnow 1.0.4",
 ]
+

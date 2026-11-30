@@ -1,6 +1,6 @@
 [package]
 name = "ccgui-next"
-version = "1.2.7"
+$11.2.7-hd5"
 description = "CC GUI - multi-CLI AI chat desktop"
 edition = "2021"
 rust-version = "1.90"
@@ -144,3 +144,4 @@ codegen-units = 1
 lto = "thin"
 opt-level = "z"
 strip = true
+
